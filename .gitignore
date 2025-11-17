@@ -1,0 +1,61 @@
+# Data files - DO NOT COMMIT
+annotations.json
+*.jsonl
+*.json
+data/
+plots/*.png
+plots/*.pdf
+
+# Analysis outputs
+false_positives_analysis.csv
+false_negatives_analysis.csv
+*.csv
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Conda
+.conda/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model checkpoints and weights
+*.ckpt
+*.pth
+*.bin
+*.h5
+
+# Temporary files
+*.tmp
+*.bak
+
+# Large PDF reports (optional - uncomment if needed)
+# Hallucination_Detection_NeurIPS_24.pdf
+

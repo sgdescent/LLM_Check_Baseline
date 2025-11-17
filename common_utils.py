@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import torch
 from sklearn.metrics import auc, roc_curve
@@ -96,14 +97,25 @@ def load_model_and_tokenizer(
     model_name_or_path: str, tokenizer_name_or_path: str = None, dtype=torch.float16, **kwargs
 ):
     """Util to load model and tokenizer"""
-    model = AutoModelForCausalLM.from_pretrained(model_name_or_path, device_map="auto", torch_dtype=dtype, **kwargs)
+    # Get HuggingFace token from environment variable if available
+    # Set via: export HF_TOKEN=your_token_here
+    # Or login via: huggingface-cli login
+    hf_token = os.environ.get("HF_TOKEN", None)
+    
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name_or_path, 
+        device_map="auto", 
+        torch_dtype=dtype, 
+        token=hf_token,
+        **kwargs
+    )
     model.requires_grad_(False)
     if model.generation_config.temperature is None:
         model.generation_config.temperature = 1.0
     model.generation_config.do_sample = True
 
     tokenizer_name_or_path = model_name_or_path if tokenizer_name_or_path is None else tokenizer_name_or_path
-    tokenizer = AutoTokenizer.from_pretrained(tokenizer_name_or_path)
+    tokenizer = AutoTokenizer.from_pretrained(tokenizer_name_or_path, token=hf_token)
     tokenizer.padding_side = "left"
     if tokenizer.pad_token is None:
         tokenizer.pad_token = "[PAD]"

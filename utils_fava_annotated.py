@@ -79,7 +79,7 @@ def get_scores_dict(model_name_or_path, data, mt_list, args):
     system_prompt = ""
     generation_config = {}
     generation_config.update({"temperature": 0.6, "top_p": 0.9, "top_k": 50, "do_sample": True})
-    model, tokenizer = load_model_and_tokenizer(model_name_or_path, dtype=torch.bfloat16, **generation_config)
+    model, tokenizer = load_model_and_tokenizer(model_name_or_path, dtype=torch.float16, **generation_config)
     tok_lens, labels, tok_ins = [], [], []
 
     scores = []
